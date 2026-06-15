@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Electronics",
+    "description": "All electronic gadgets and devices"
+  },
+  {
+    "name": "Computers",
+    "description": "Laptops, desktops and computer accessories"
+  },
+  {
+    "name": "Mobile Phones",
+    "description": "Smartphones and mobile accessories"
+  },
+  {
+    "name": "Home Appliances",
+    "description": "Appliances for home and kitchen use"
+  },
+  {
+    "name": "Fashion",
+    "description": "Clothing, footwear and fashion accessories"
+  },
+  {
+    "name": "Books",
+    "description": "Educational, technical and recreational books"
+  },
+  {
+    "name": "Sports",
+    "description": "Sports equipment and fitness products"
+  },
+  {
+    "name": "Beauty & Personal Care",
+    "description": "Cosmetics, skincare and grooming products"
+  },
+  {
+    "name": "Furniture",
+    "description": "Home and office furniture products"
+  },
+  {
+    "name": "Toys & Games",
+    "description": "Toys, puzzles and gaming products for all ages"
+  }
+]
