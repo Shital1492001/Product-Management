@@ -12,7 +12,6 @@ import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { ChangeRoleDto } from './dto/change-role.dto';
 import { LoggerService } from '../common/logger/logger.service';
-import { of } from 'rxjs';
 
 /**
  * Users Service
@@ -125,12 +124,7 @@ export class UsersService {
     }
   }
 
-  // ─── READ ONE WITH PASSWORD (internal use only — for update/auth) ────
-  /**
-   * Password ke saath full user object laata hai.
-   * Ye sirf internally use hoti hai (update, changeRole, restore).
-   * API response mein kabhi password nahi bhejte.
-   */
+ 
   private async findOneWithPassword(id: number): Promise<User> {
     const user = await this.usersRepository.findOne({
       where: { id, isActive: false },
@@ -164,8 +158,6 @@ export class UsersService {
   async update(id: number, updateUserDto: UpdateUserDto): Promise<User> {
     this.logger.log(`Updating user ID: ${id}`);
     try {
-      // findOneWithPassword use karo — warna save() pe password undefined hoga
-      // aur @BeforeUpdate hash corrupt kar dega!
       const user = await this.findOneWithPassword(id);
 
       if (updateUserDto.email && updateUserDto.email !== user.email) {
@@ -194,19 +186,11 @@ export class UsersService {
 
   // ─── DELETE ──────────────────────────────────────────────────────
   /**
-   * Delete — isActive = true set karo.
-   *
-   * DB se record DELETE nahi hoga.
-   * SQL: UPDATE users SET isActive = true WHERE id = ?
-   *
-   * findAll() / findOne() automatically is record ko skip karenge
-   * kyunki wahan WHERE isActive = false condition hai.
-   */
+   * Delete — isActive = true.
+   **/
   async remove(id: number): Promise<{ message: string }> {
     this.logger.log(`deleting user ID: ${id}`);
     try {
-      // findOneWithPassword use karo — save() pe @BeforeUpdate chalega
-      // password field hona chahiye warna hash corrupt ho jaayega
       const user = await this.findOneWithPassword(id);
 
       user.isActive = true;

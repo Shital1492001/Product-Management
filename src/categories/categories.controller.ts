@@ -39,7 +39,7 @@ export class CategoriesController {
     return this.categoriesService.create(createCategoryDto);
   }
 
-    @ApiOperation({ summary: '[ALL] Create a new categories' })
+    @ApiOperation({ summary: '[ADMIN, MANAGER] Create a new categories' })
     @RequirePermission('create_category')
     @Post('/bulk')
   createBulk(

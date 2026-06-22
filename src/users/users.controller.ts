@@ -66,7 +66,7 @@ export class UsersController {
   }
 
   // ─── PATCH /api/users/:id ── ADMIN (any) | USER (own only) ───────────
-  @ApiOperation({ summary: '[ADMIN] or [USER own only] Update a user' })
+  @ApiOperation({ summary: 'ADMIN and [USER own only] Update a user' })
   @ApiParam({ name: 'id', type: Number })
   @Patch(':id')
   update(
@@ -74,7 +74,7 @@ export class UsersController {
     @Body() updateUserDto: UpdateUserDto,
     @CurrentUser() currentUser: any,
   ) {
-    if (currentUser.id !== id) {
+    if (currentUser.id !== id && currentUser.roleId === 3) {
       throw new ForbiddenException(
         'Access denied. Users can only update their own profile.',
       );
@@ -99,9 +99,6 @@ export class UsersController {
   // ─── DELETE /api/users/:id ── ADMIN only (SOFT DELETE) ────────────────
   @ApiOperation({ summary: '[ADMIN] Soft delete a user (sets isDeleted = true)' })
   @ApiParam({ name: 'id', type: Number })
-  @ApiResponse({ status: 200, description: 'User soft deleted — isDeleted set to true, record still in DB' })
-  @ApiResponse({ status: 403, description: 'Forbidden — requires ADMIN role' })
-  @ApiResponse({ status: 404, description: 'User not found' })
   @RequirePermission('delete_user')
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
